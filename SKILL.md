@@ -26,7 +26,7 @@ After the first playlist, always end with how to give feedback ("delete what doe
 ## Delivery — how the playlist gets into Spotify
 | Way | Needs | Exact tracks | Exact order | Notes |
 |---|---|---|---|---|
-| **A. Official connector** (default when connected) | connector + Premium | yes for short lists (tested with 5) | **no** — Spotify reorders | private; check count afterwards; tell the person if order matters |
+| **A. Official connector** (default when connected) | connector + Premium | yes for short lists (tested with 5) | **no** — Spotify reorders | private; check count afterwards; tell the person if order matters; **can't see or add some artists** (licensing) — those go via B |
 | **B. Text list with links** (always available) | nothing | yes | yes | person adds tracks in the app (~2–3 min for 20); best when order matters |
 | **C. Own developer app** (advanced) | Premium + own app at developer.spotify.com | yes | yes | see `references/spotify.md`; keys in the keychain |
 For energy-curve jobs (run-build, gym) prefer A + the ordered list (B) side by side, so the person can drag tracks.
@@ -61,7 +61,7 @@ Follow `references/playlist-rules.md`:
 3. Compose: about half forgotten/known favourites, half new found **sideways** (people, producers,
    collaborators, labels, scenes — not "similar artists" lists); `scripts/sideways.py "<artist>" --deep`
    lists members' other bands and projects. Respect hard nos and eras.
-4. Check every track exists in the person's catalogue/region (connector `search`, or say "not verified").
+4. Check every track exists in the person's catalogue/region (connector `search`, or say "not verified"). A licensing-restricted result means "the connector can't see it", not "not on Spotify" — keep the pick, mark it "check in the app", add a spare.
 5. Show the list in blocks (warm-up / build / peak / finish) with a 3–6 word reason per track.
 6. Create in Spotify only after an explicit "yes", and only as a **private** playlist (see `references/spotify.md`).
    Save the text file either way.

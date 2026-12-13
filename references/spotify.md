@@ -14,6 +14,12 @@ What each is good for:
   (PLAYABLE = available in the person's region; unlicensed results are filtered out) and often **BPM** —
   useful for matching running cadence. Works for catalogue lookups even before sign-in; personal queries
   (history, library, own playlists) need the person signed in.
+  **Caution — the connector does not see the whole catalogue** (test 2026-12-13, ~120 tracks, one account):
+  whole artists came back as `LICENSOR_RESTRICTED` / "results removed because of licensing restrictions"
+  (e.g. Eminem, Kanye West, Ado, Limp Bizkit, Rammstein, Pop Smoke, Lil Wayne, Poppy, Bad Omens), while the same
+  tracks were in the person's region and played fine in the Spotify app — one of them the person even follows.
+  35 of 36 such tracks were then found in the app. So a restricted/filtered result means
+  **"not visible to the connector"**, not "not on Spotify".
 - `generate_playlist` — Spotify builds a **private** playlist from a natural-language request.
   Needs **Spotify Premium**. It does not take a list of track URIs: Spotify chooses the tracks.
   Write the prompt in the person's language, starting with "Create…", ≤ 1000 characters.
@@ -30,10 +36,16 @@ What each is good for:
 ### Flow
 1. **Verify**: `search` each planned track → take the original studio version with status PLAYABLE;
    skip live / remix / karaoke / sped-up / podcast results. Note BPM where it matters (runs).
+   Search **one track per call** — a query naming several tracks returns a generated playlist, not the tracks.
+   Restricted / filtered by licensing → **keep the pick** (it was chosen for taste) and mark it
+   "check in the app"; put a connector-visible substitute next to it as a spare. Don't silently swap a
+   loved artist for a weaker match just because the connector can't see it.
 2. Show the verified list with Spotify links; wait for an explicit "yes".
 3. **Create**:
    - Ask `generate_playlist` with the job, the length in minutes, and the exact tracks named in the prompt
      ("Create a private playlist of exactly these tracks in this order: …").
+   - Tracks the connector can't see can't go in through it either: list them for the person to add
+     in the app (fallback below), or deliver the whole playlist as the text list.
    - Then compare the result (playlist card in the chat, or the person looks in the app) with the list:
      count, missing tracks, order. Report what changed.
      If it ignored the list, offer the fallback below — don't pretend it matches.

@@ -52,7 +52,7 @@ examples/                     a simulated full loop
 ```
 
 ## Status
-Early version. Tested on simulated listeners; Spotify connector tested on one account (search, history, creating a playlist — Spotify kept the tracks but reordered them).
+Early version. Tested on simulated listeners; Spotify connector tested on one account (search, history, creating a playlist — Spotify kept the tracks but reordered them). Known limit: the connector hides some artists for licensing reasons even when they are on Spotify in your region — the skill marks those "check in the app" instead of replacing them.
 
 ## License
 MIT — see [LICENSE](LICENSE).
